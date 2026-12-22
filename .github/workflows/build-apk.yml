@@ -28,8 +28,7 @@ jobs:
           SETTINGS_FILE="$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)"
 
           if [ -z "$SETTINGS_FILE" ]; then
-            echo "settings.gradle tidak ditemukan dalam ZIP"
-            find extracted -maxdepth 5 -type f
+            echo "settings.gradle tidak ditemukan"
             exit 1
           fi
 
@@ -44,11 +43,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name:       - name: Install Android SDK packages
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          accept-android-sdk-licenses: true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
